@@ -1,0 +1,455 @@
+/* ===== Base styles ===== */
+:root {
+  --navy: #102b46;
+  --blue: #1e5275;
+  --gold: #d7ad45;
+  --ink: #263442;
+  --muted: #5c6977;
+  --paper: #ffffff;
+  --page: #edf1f5;
+  --line: #dce4ec;
+  --soft: #f5f8fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+/* ===== CV container ===== */
+.cv-container {
+  width: min(100%, 1050px);
+  margin: 0 auto;
+  background: var(--paper);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(16, 43, 70, 0.13);
+}
+
+/* ===== Header ===== */
+.cv-header {
+  padding: 44px 38px 36px;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(135deg, var(--navy), var(--blue));
+  border-bottom: 6px solid var(--gold);
+}
+
+.document-label {
+  margin: 0 0 8px;
+  color: #e8cf8b;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.cv-header h1 {
+  margin: 0 0 24px;
+  color: #f5d77b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.25;
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+
+.cv-header h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+  line-height: 1.4;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.qualifications {
+  margin: 0 0 24px;
+  color: #e6edf4;
+  font-size: 1rem;
+  letter-spacing: 0.7px;
+}
+
+.contact-details {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.contact-details p {
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-details a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.45);
+  text-underline-offset: 3px;
+}
+
+/* ===== Sections and hover effects ===== */
+main {
+  padding: 30px 36px;
+}
+
+.cv-section {
+  margin: 0 0 25px;
+  padding: 25px 27px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--blue);
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(16, 43, 70, 0.035);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.cv-section:hover {
+  transform: translateY(-3px);
+  border-left-color: var(--gold);
+  background-color: #fdfefe;
+  box-shadow: 0 9px 22px rgba(16, 43, 70, 0.1);
+}
+
+.cv-section > h2 {
+  margin: 0 0 19px;
+  padding: 0 0 10px;
+  color: var(--navy);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  line-height: 1.35;
+  border-bottom: 2px solid var(--gold);
+}
+
+.cv-section p {
+  margin: 0 0 14px;
+  text-align: justify;
+}
+
+.cv-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== Personal data ===== */
+.data-list {
+  margin: 0;
+}
+
+.data-list div {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.9fr) minmax(0, 1.3fr);
+  gap: 20px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  transition:
+    background-color 0.2s ease,
+    padding-left 0.2s ease;
+}
+
+.data-list div:nth-child(odd) {
+  background: var(--soft);
+}
+
+.data-list div:hover {
+  padding-left: 17px;
+  background: #eaf1f7;
+}
+
+.data-list dt {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.data-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ===== Qualifications and lists ===== */
+.timeline-list,
+.bullet-list {
+  margin: 0;
+  padding-left: 24px;
+}
+
+.timeline-list li,
+.bullet-list li {
+  margin: 0 0 10px;
+  padding-left: 5px;
+}
+
+.timeline-list li::marker,
+.bullet-list li::marker {
+  color: var(--gold);
+}
+
+.timeline-list li span {
+  display: inline-block;
+  min-width: 58px;
+  margin-right: 8px;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+/* ===== Core competencies ===== */
+.competency-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.competency-grid li {
+  padding: 11px 13px;
+  color: var(--navy);
+  font-weight: 600;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.competency-grid li::before {
+  content: "◆";
+  margin-right: 8px;
+  color: var(--gold);
+  font-size: 0.75em;
+}
+
+.competency-grid li:hover {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+
+/* ===== Work experience ===== */
+.experience {
+  padding: 0 0 20px;
+  margin: 0 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.experience:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.experience h3,
+.referee h3 {
+  margin: 0 0 5px;
+  color: var(--blue);
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+
+.experience .organisation {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* ===== Referees ===== */
+.referee-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.referee {
+  padding: 17px;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.referee:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(16, 43, 70, 0.1);
+}
+
+.referee p {
+  margin: 6px 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.referee a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.referee a:hover {
+  color: #98721d;
+}
+
+/* ===== Footer ===== */
+footer {
+  padding: 18px 20px;
+  color: #e8edf3;
+  background: var(--navy);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+footer p {
+  margin: 0;
+}
+
+/* ===== Responsive design ===== */
+@media (max-width: 720px) {
+  body {
+    padding: 12px 8px;
+    font-size: 14px;
+  }
+
+  .cv-header {
+    padding: 30px 18px 26px;
+  }
+
+  main {
+    padding: 18px 12px;
+  }
+
+  .cv-section {
+    padding: 19px 16px;
+    margin-bottom: 17px;
+  }
+
+  .cv-section > h2 {
+    font-size: 1.25rem;
+  }
+
+  .data-list div {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+
+  .competency-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .referee-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-section p {
+    text-align: left;
+  }
+}
+
+@media (max-width: 420px) {
+  .competency-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .timeline-list li span {
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .contact-details {
+    font-size: 0.88rem;
+  }
+}
+
+/* ===== Print-friendly styling ===== */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    padding: 0;
+    background: #fff;
+    color: #111;
+    font-size: 10pt;
+  }
+
+  .cv-container {
+    width: 100%;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .cv-header {
+    color: #111;
+    background: #fff;
+    border: 2px solid var(--navy);
+    padding: 20px;
+  }
+
+  .cv-header h1,
+  .cv-header h2,
+  .qualifications,
+  .contact-details a,
+  .contact-details {
+    color: #111;
+  }
+
+  main {
+    padding: 15px 0;
+  }
+
+  .cv-section,
+  .referee,
+  .experience {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .cv-section:hover,
+  .referee:hover,
+  .competency-grid li:hover {
+    transform: none;
+  }
+
+  footer {
+    color: #111;
+    background: #fff;
+    border-top: 1px solid #777;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
